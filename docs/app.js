@@ -36,8 +36,8 @@
       .replace(/"/g, '&quot;');
   }
 
-  function plural(count, word) {
-    return count + ' ' + word + (count === 1 ? '' : 's');
+  function plural(count, word, pluralWord) {
+    return count + ' ' + (count === 1 ? word : (pluralWord || word + 's'));
   }
 
   function setStatus(text, isError) {
@@ -70,7 +70,7 @@
     items.push({
       kind: summary.failed ? 'warn' : 'good',
       html: summary.failed
-        ? '<strong>' + plural(summary.failed, 'failed attempt') + '</strong> from <strong>' + plural(summary.addresses, 'address') + '</strong>.'
+        ? '<strong>' + plural(summary.failed, 'failed attempt') + '</strong> from <strong>' + plural(summary.addresses, 'address', 'addresses') + '</strong>.'
         : 'No failed attempts in these lines.'
     });
     items.push({
