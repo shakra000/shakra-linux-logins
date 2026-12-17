@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is trying to log in? · Shakra</title>
+<meta name="description" content="Paste lines from your server's auth log and see the failed SSH logins by address, the user names they tried, and the logins that succeeded. Runs in your browser.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="wordmark" href="https://github.com/shakra000/shakra-linux-logins">
+    <span class="mark">SHAKRA</span><span class="slash">/</span>
+  </a>
+  <p class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</p>
+</header>
+
+<main>
+  <h1>Who is trying to log in?</h1>
+  <p class="lede">Every server with SSH open gets knocked on all day. Paste lines from your auth log and see the failed attempts grouped by address, the user names they tried, and the logins that actually succeeded. Nothing is uploaded.</p>
+
+  <section class="card">
+    <label class="field-label" for="log">Lines from your auth log</label>
+    <textarea id="log" spellcheck="false" dir="ltr" placeholder="Paste lines from /var/log/auth.log here, or click the sample"></textarea>
+    <div class="toolbar">
+      <div class="chips">
+        <button type="button" class="ghost small" id="sample">Try it with a sample log</button>
+        <button type="button" class="ghost small" id="clear">Clear</button>
+      </div>
+      <p class="how">On the server: <code>sudo cat /var/log/auth.log | tail -n 500</code></p>
+    </div>
+    <p id="status" class="status" role="status">Paste some lines to start.</p>
+  </section>
+
+  <section id="results" class="card" hidden>
+    <h2>What these lines say</h2>
+    <ul id="report" class="report"></ul>
+
+    <h2 id="table-head">Failed attempts</h2>
+    <div class="table-wrap">
+      <table class="preview" id="attempts"></table>
+    </div>
+
+    <div id="success-block" hidden>
+      <h2>Logins that succeeded</h2>
+      <ul id="successes" class="successes"></ul>
+    </div>
+  </section>
+
+  <p class="note">It reads the sshd lines that Debian, Ubuntu and most Linux servers write. It does not connect to anything: the lines you paste are the only input, and they stay in the tab. The command line version, <code>logins.py</code>, reads the file directly.</p>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/shakra000">Shakra</a> · MIT licence · No tracking, no network calls.</p>
+</footer>
+
+<script src="logins.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
