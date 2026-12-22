@@ -1,4 +1,8 @@
-# logins
+# logins — who tried to log in to your server
+
+Read a Linux auth log: the addresses that tried to log in, the usernames they tried, and how often.
+
+Live page: **https://shakra000.github.io/shakra-linux-logins/**
 
 > **بالعربية:** أداة لينكس تقرأ سجل الدخول (auth.log) وتُظهر من حاول الدخول إلى الخادم ومن أي عنوان، وأسماء المستخدمين التي جرّبها، ومن نجح في الدخول — ومعها صفحة تجرّبها في المتصفح.
 
